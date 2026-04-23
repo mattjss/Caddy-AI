@@ -1,20 +1,24 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { Inter_400Regular, Inter_600SemiBold } from "@expo-google-fonts/inter";
+import { DMSans_500Medium, DMSans_700Bold } from "@expo-google-fonts/dm-sans";
+import { useFonts } from "expo-font";
+import { View, ActivityIndicator } from "react-native";
+import Index from "./app/index";
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+  const [fontsLoaded] = useFonts({
+    Inter_400Regular,
+    Inter_600SemiBold,
+    DMSans_700Bold,
+    DMSans_500Medium,
+  });
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+  if (!fontsLoaded) {
+    return (
+      <View style={{ flex: 1, backgroundColor: "#091a10", alignItems: "center", justifyContent: "center" }}>
+        <ActivityIndicator color="#4ade80" />
+      </View>
+    );
+  }
+
+  return <Index />;
+}
