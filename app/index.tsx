@@ -1,5 +1,4 @@
 import { View, Text } from "react-native";
-import { SafeAreaProvider } from "react-native-safe-area-context";
 import FlipbookView from "../components/FlipbookView";
 import { Course } from "../types/course";
 
@@ -14,11 +13,5 @@ export default function Index() {
     );
   }
 
-  return (
-    <SafeAreaProvider>
-      <View style={{ flex: 1 }}>
-        <FlipbookView holes={courseData.holes} />
-      </View>
-    </SafeAreaProvider>
-  );
+  return <FlipbookView holes={courseData.holes} />;
 }
